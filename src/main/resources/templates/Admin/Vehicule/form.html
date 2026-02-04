@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${vehicule.id == null ? 'Ajouter Nouveau Véhicule' : 'Modifier Véhicule'}"></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">Réservation Véhicules</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="/admin/vehicules">Admin Véhicules</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h1 class="mb-4" th:text="${vehicule.id == null ? 'Ajouter Nouveau Véhicule' : 'Modifier Véhicule'}"></h1>
+    <form action="#" th:action="@{/admin/vehicules/save}" th:object="${vehicule}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+        <div class="mb-3">
+            <label for="numero" class="form-label">Numéro</label>
+            <input type="number" class="form-control" id="numero" th:field="*{numero}" required>
+        </div>
+        <div class="mb-3">
+            <label for="nbPlace" class="form-label">Nombre de places</label>
+            <input type="number" class="form-control" id="nbPlace" th:field="*{nbPlace}" required>
+        </div>
+        <div class="mb-3">
+            <label for="carburant" class="form-label">Carburant</label>
+            <select class="form-select" id="carburant" th:field="*{carburant}" required>
+                <option th:value="${T(com.reservation.model.Vehicule).CARBURANT_GASOIL}" th:text="Gasoil"></option>
+                <option th:value="${T(com.reservation.model.Vehicule).CARBURANT_PETROL}" th:text="Petrol"></option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success">Enregistrer</button>
+        <a href="/admin/vehicules" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

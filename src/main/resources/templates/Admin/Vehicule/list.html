@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Véhicules - Réservation Véhicules</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">Réservation Véhicules</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/admin/vehicules">Admin Véhicules</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h1 class="mb-4">Liste des Véhicules</h1>
+    <a href="/admin/vehicules/new" class="btn btn-primary mb-3">Ajouter un Nouveau Véhicule</a>
+
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Numéro</th>
+            <th>Nombre de places</th>
+            <th>Carburant</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="vehicule : ${vehicules}">
+            <td th:text="${vehicule.id}"></td>
+            <td th:text="${vehicule.numero}"></td>
+            <td th:text="${vehicule.nbPlace}"></td>
+            <td th:text="${vehicule.getCarburantNom()}"></td>
+            <td>
+                <a th:href="@{/admin/vehicules/edit/{id}(id=${vehicule.id})}" class="btn btn-warning btn-sm">Modifier</a>
+                <a th:href="@{/admin/vehicules/delete/{id}(id=${vehicule.id})}" class="btn btn-danger btn-sm"
+                   onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce véhicule ?');">Supprimer</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
